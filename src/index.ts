@@ -1,8 +1,13 @@
 // create http server
 import express from "express";
 import { connectDB } from "./config/database.js";
+
 import { errorHandlerMiddleware } from "./middlewares/error-handler.middleware.js";
 
+import swaggerUI from "swagger-ui-express";
+import swaggerSpec from "./config/swagger.js";
+
+import authRoutes from "./routes/auth.router.js";
 const app = express();
 const port = Number(process.env.API_PORT) || 8888;
 app.use(express.json());
@@ -20,6 +25,8 @@ app.get("/testdb", async (req, res) => {
   }
   res.json({ ok: true, msg: "live", date: new Date() });
 });
+app.use("/docs",swaggerUI.serve,swaggerUI.setup(swaggerSpec));
+app.use("/api/v1",authRoutes);
 
 app.use(errorHandlerMiddleware);
 app.listen(port, () =>

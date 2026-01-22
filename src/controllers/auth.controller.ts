@@ -20,7 +20,7 @@ export async function register(
     const existing = await User.findOne({ where: { email: email } });
     if (existing) {
       // res.status(400).json({ok:false,msg:"Bad request, email already register"});
-      throw new BadRequestError("Email already register");
+      throw new BadRequestError("Email already register",409);
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
