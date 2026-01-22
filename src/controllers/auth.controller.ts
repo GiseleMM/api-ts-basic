@@ -1,38 +1,86 @@
-import type { Request,Response,NextFunction  } from "express";
+import type { Request, Response, NextFunction } from "express";
 import bcrypt from "bcrypt";
 import { User } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import { BadRequestError } from "../errors/bad-request.error.js";
-export async function register(req:Request,res:Response,next:NextFunction) {
-    try {
-        const {name,email,password}=req.body;
-        if(!name || !email || !password)
-        {
-            // to do erro handler global and sub error
-            // res.status(400).json({ok:false,msg:"Bad request, all fields are required"})
-             return new BadRequestError(" All field are required");
-        }
-        const existing=await User.findOne({where:{email:email}});
-        if(existing)
-        {
-            // res.status(400).json({ok:false,msg:"Bad request, email already register"});
-            return new BadRequestError("Email already register");
-
-        }
-
-        const passwordHash=await bcrypt.hash(password,10);
-
-        const user=await User.create({email,password:passwordHash,name});
-
-        const token=jwt.sign({userId:user.id},"superSecret",{expiresIn:"1d"});
-
-    } catch (error) {
-        next(error);
+import { NotFoundError } from "../errors/not-found.error.js";
+import { UnauthorizationError } from "../errors/unauthorization.error.js";
+export async function register(
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) {
+  try {
+    const { name, email, password } = req.body;
+    if (!name || !email || !password) {
+      // to do erro handler global and sub error
+      // res.status(400).json({ok:false,msg:"Bad request, all fields are required"})
+      throw new BadRequestError(" All field are required");
     }
+    const existing = await User.findOne({ where: { email: email } });
+    if (existing) {
+      // res.status(400).json({ok:false,msg:"Bad request, email already register"});
+      throw new BadRequestError("Email already register");
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    const user = await User.create({ email, password: passwordHash, name });
+    console.log("user create in db ", user);
+
+    const { password: p, ...userWithoutPassword } = user; //dto responseuser
+
+    const token = jwt.sign(
+      { userId: user.id },
+      process.env.ACCESS_TOKEN as string,
+      { expiresIn: "1d" },
+    );
+
+    return res.status(201).json({
+      ok: true,
+      msg: "create resource",
+      data: userWithoutPassword,
+      token: token,
+    });
+  } catch (error) {
+    next(error);
+  }
 }
-export async function login(req:Request,res:Response,next:NextFunction) {
-    
+export async function login(req: Request, res: Response, next: NextFunction) {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      // to do erro handler global and sub error
+      // res.status(400).json({ok:false,msg:"Bad request, all fields are required"})
+      throw new BadRequestError(" All field are required");
+    }
+    const existing = await User.findOne({ where: { email: email } });
+    if (!existing) {
+      // res.status(400).json({ok:false,msg:"Bad request, email already register"});
+      throw new NotFoundError("user not found ");
+    }
+
+    const passwordVerify = await bcrypt.compare(password, existing.password);
+    if (!passwordVerify) throw new UnauthorizationError();
+
+    const { password: p, ...userWithoutPassword } = existing;
+
+    const token = jwt.sign(
+      { userId: existing.id },
+      process.env.ACCESS_TOKEN as string,
+      {
+        expiresIn: "1d",
+      },
+    );
+
+    return res.status(201).json({
+      ok: true,
+      msg: "login successfully",
+      data: userWithoutPassword,
+      token: token,
+    });
+  } catch (error) {
+    next(error);
+  }
 }
-export async function logout(req:Request,res:Response,next:NextFunction) {
-    
-}
+export async function logout(req: Request, res: Response, next: NextFunction) {}

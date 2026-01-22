@@ -8,6 +8,7 @@ export async function connectDB() {
 
     console.log("connect db");
   } catch (error) {
+    
     console.error("Unable to connect to the database:", error);
     throw error;
   }
