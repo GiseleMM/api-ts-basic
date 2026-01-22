@@ -2,18 +2,21 @@ import type { Request,Response,NextFunction  } from "express";
 import bcrypt from "bcrypt";
 import { User } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
+import { BadRequestError } from "../errors/bad-request.error.js";
 export async function register(req:Request,res:Response,next:NextFunction) {
     try {
         const {name,email,password}=req.body;
         if(!name || !email || !password)
         {
             // to do erro handler global and sub error
-            res.status(400).json({ok:false,msg:"Bad request, all fields are required"})
+            // res.status(400).json({ok:false,msg:"Bad request, all fields are required"})
+             return new BadRequestError(" All field are required");
         }
         const existing=await User.findOne({where:{email:email}});
         if(existing)
         {
-            res.status(400).json({ok:false,msg:"Bad request, email already register"});
+            // res.status(400).json({ok:false,msg:"Bad request, email already register"});
+            return new BadRequestError("Email already register");
 
         }
 
