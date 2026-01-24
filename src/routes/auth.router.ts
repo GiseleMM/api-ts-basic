@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { register } from "../controllers/auth.controller.js";
+import { login, register } from "../controllers/auth.controller.js";
 const router=Router();
 
 /**
@@ -37,5 +37,42 @@ const router=Router();
  *         description: Internal server error
  */
 router.post("/register", register);
+
+
+/**
+ * @openapi
+ * /api/v1/auth/login:
+ *   post:
+ *     summary: Login user
+ *     tags:
+ *       - Auth
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: ok login
+ *       400:
+ *         description: Bad request all field are required
+ *       404:
+ *         description: Not found user
+ *       401:
+ *         description: unauthorized    
+ *       500:
+ *         description: Internal server error
+ */
+router.post("/login", login);
+
 
 export default router;

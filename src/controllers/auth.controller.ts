@@ -61,7 +61,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     const existing = await User.findOne({ where: { email: email } });
     if (!existing) {
       // res.status(400).json({ok:false,msg:"Bad request, email already register"});
-      throw new NotFoundError("user not found ");
+      throw new NotFoundError("user not found");
     }
 
     // const passwordVerify = await bcrypt.compare(password, existing.password);
