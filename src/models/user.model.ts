@@ -7,7 +7,9 @@ import {
   Default,
   PrimaryKey,
   AllowNull,
+  HasMany,
 } from "sequelize-typescript";
+import { Blog } from "./blog.model.js";
 
 interface UserAttributes {
   id: string;
@@ -20,7 +22,6 @@ interface UserCreationAttributes extends Optional<UserAttributes, "id"> {}
 
 @Table({ timestamps: true, tableName: "users" })
 export class User extends Model<UserAttributes, UserCreationAttributes> {
-
   @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)
@@ -37,11 +38,14 @@ export class User extends Model<UserAttributes, UserCreationAttributes> {
     allowNull: false,
     unique: true,
   })
-  email!: string;
+  declare email: string;
 
   @Column({
     type: DataType.STRING(255),
     allowNull: false,
   })
   declare password: string;
+
+  @HasMany(() => Blog)
+  blogs!: Blog[];
 }

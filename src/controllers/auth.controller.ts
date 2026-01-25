@@ -1,7 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import bcrypt from "bcrypt";
 import { User } from "../models/user.model.js";
-import jwt from "jsonwebtoken";
 import { BadRequestError } from "../errors/bad-request.error.js";
 import { NotFoundError } from "../errors/not-found.error.js";
 import { UnauthorizationError } from "../errors/unauthorization.error.js";
