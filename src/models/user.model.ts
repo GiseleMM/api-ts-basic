@@ -46,6 +46,9 @@ export class User extends Model<UserAttributes, UserCreationAttributes> {
   })
   declare password: string;
 
-  @HasMany(() => Blog)
+  @HasMany(() => Blog, {
+    onDelete: "CASCADE",
+    onUpdate: "CASCADE",
+  })
   blogs!: Blog[];
 }

@@ -21,7 +21,15 @@ interface BlogAttributes {
 
 interface BlogCreationAttributes extends Optional<BlogAttributes, "id"> {}
 
-@Table({ timestamps: true, tableName: "blogs" })
+@Table({
+  timestamps: true,
+  tableName: "blogs",
+  indexes: [
+    {
+      fields: ["user_id"],
+    },
+  ],
+})
 export class Blog extends Model<BlogAttributes, BlogCreationAttributes> {
   @PrimaryKey
   @Default(DataType.UUIDV4)
@@ -48,6 +56,9 @@ export class Blog extends Model<BlogAttributes, BlogCreationAttributes> {
   })
   declare user_id: string;
 
-  @BelongsTo(() => User)
+  @BelongsTo(() => User, {
+    onDelete: "CASCADE",
+    onUpdate: "CASCADE",
+  })
   user!: User;
 }
