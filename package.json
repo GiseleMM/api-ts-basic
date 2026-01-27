@@ -8,7 +8,10 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx --env-file=.env.development --watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "migration:drop": "npx sequelize-cli db:drop",
+    "migration:create": "npx sequelize-cli db:create",
+    "migration": "npx sequelize-cli db:migration"
   },
   "keywords": [],
   "author": "",

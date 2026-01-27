@@ -1,0 +1,38 @@
+// create http server
+import express from "express";
+import { connectDB } from "./config/database.js";
+
+import { errorHandlerMiddleware } from "./middlewares/error-handler.middleware.js";
+
+import swaggerUI from "swagger-ui-express";
+import swaggerSpec from "./config/swagger.js";
+
+import authRoutes from "./routes/auth.router.js";
+const app = express();
+
+//middleware para analizar datos formato json
+app.use(express.json()); 
+//middleware para analizar los datos de formulario Detecta el Content-Type: Busca solicitudes con Content-Type: application/x-www-form-urlencoded, el formato de datos por defecto para formularios HTML
+app.use(express.urlencoded({ extended: true }));
+
+
+//set up routes
+app.get("/", (req, res) => {
+  res.json({ ok: true, msg: "api user and blog", date: new Date() });
+});
+app.get("/testdb", async (req, res) => {
+  try {
+    await connectDB();
+  } catch (error) {
+    console.log(error);
+  }
+  res.json({ ok: true, msg: "testdb", date: new Date() });
+});
+
+// set up documentation
+app.use("/docs",swaggerUI.serve,swaggerUI.setup(swaggerSpec));
+app.use("/api/v1",authRoutes);
+
+app.use(errorHandlerMiddleware);
+export default app;
+
