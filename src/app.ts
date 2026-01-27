@@ -1,5 +1,9 @@
 // create http server
 import express from "express";
+
+//logger
+import { logger } from "./utils/logger-custom.js";
+
 import { connectDB } from "./config/database.js";
 
 import { errorHandlerMiddleware } from "./middlewares/error-handler.middleware.js";
@@ -10,6 +14,8 @@ import swaggerSpec from "./config/swagger.js";
 import authRoutes from "./routes/auth.router.js";
 const app = express();
 
+//middleware logger
+app.use(logger);
 //middleware para analizar datos formato json
 app.use(express.json()); 
 //middleware para analizar los datos de formulario Detecta el Content-Type: Busca solicitudes con Content-Type: application/x-www-form-urlencoded, el formato de datos por defecto para formularios HTML
