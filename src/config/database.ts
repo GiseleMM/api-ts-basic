@@ -1,7 +1,8 @@
 import { Sequelize } from "sequelize-typescript";
 import { User } from "../models/user.model.js";
+import { Blog } from "../models/blog.model.js";
 const uri_db=process.env.URI_DB || "";
-const sequelize=new Sequelize(uri_db,{models:[User]});
+const sequelize=new Sequelize(uri_db,{models:[User,Blog]});
 export async function connectDB() {
   try {
     await sequelize.authenticate();

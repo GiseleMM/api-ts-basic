@@ -5,6 +5,8 @@ import { NotFoundError } from "../errors/not-found.error.js";
 import { UnauthorizationError } from "../errors/unauthorization.error.js";
 import { compareHash, generateHash } from "../utils/bcrypt-custom.js";
 import { generateToken } from "../utils/jwt-custom.js";
+import { UserResponseDto } from "../dtos/user-response.dto.js";
+
 export async function register(
   req: Request,
   res: Response,
@@ -29,7 +31,8 @@ export async function register(
     const user = await User.create({ email, password: passwordHash, name });
     console.log("user create in db ", user);
 
-    const { password: p, ...userWithoutPassword } = user; //dto responseuser
+    const dto=new UserResponseDto(user);
+    // const { password: p, ...userWithoutPassword } = user; //dto responseuser
 
     // const token = jwt.sign(
     //   { userId: user.id },
@@ -41,7 +44,7 @@ export async function register(
     return res.status(201).json({
       ok: true,
       msg: "create resource",
-      data: userWithoutPassword,
+      data: dto,
       token: token,
     });
   } catch (error) {
@@ -66,7 +69,8 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     const passwordVerify=await compareHash(password,existing.password);
     if (!passwordVerify) throw new UnauthorizationError();
 
-    const { password: p, ...userWithoutPassword } = existing;
+    const dto= new UserResponseDto(existing);
+    // const { password: p, ...userWithoutPassword } = existing;
 
     // const token = jwt.sign(
     //   { userId: existing.id },
@@ -80,7 +84,7 @@ export async function login(req: Request, res: Response, next: NextFunction) {
     return res.status(201).json({
       ok: true,
       msg: "login successfully",
-      data: userWithoutPassword,
+      data: dto,
       token: token,
     });
   } catch (error) {

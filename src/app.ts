@@ -16,7 +16,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 
-//set up routes
+// set up documentation
+app.use("/docs",swaggerUI.serve,swaggerUI.setup(swaggerSpec));
+//set up router
 app.get("/", (req, res) => {
   res.json({ ok: true, msg: "api user and blog", date: new Date() });
 });
@@ -29,8 +31,6 @@ app.get("/testdb", async (req, res) => {
   res.json({ ok: true, msg: "testdb", date: new Date() });
 });
 
-// set up documentation
-app.use("/docs",swaggerUI.serve,swaggerUI.setup(swaggerSpec));
 app.use("/api/v1",authRoutes);
 
 app.use(errorHandlerMiddleware);
