@@ -11,7 +11,10 @@ import { errorHandlerMiddleware } from "./middlewares/error-handler.middleware.j
 import swaggerUI from "swagger-ui-express";
 import swaggerSpec from "./config/swagger.js";
 
+//router
 import authRoutes from "./routes/auth.router.js";
+import blogRoutes from "./routes/blog.router.js";
+
 const app = express();
 
 //middleware logger
@@ -38,6 +41,7 @@ app.get("/testdb", async (req, res) => {
 });
 
 app.use("/api/v1",authRoutes);
+app.use("/api/v1",blogRoutes);
 
 app.use(errorHandlerMiddleware);
 export default app;

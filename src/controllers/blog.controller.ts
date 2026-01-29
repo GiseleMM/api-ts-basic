@@ -118,7 +118,10 @@ export async function deleteBlog(
       blog.image_url != "" && blog.image_url != null
         ? blog.image_url
         : undefined;
+      
     if (imageUrl) fs.unlinkSync(`src${imageUrl}`);
+    console.log("delete ",imageUrl);
+    
     await blog.destroy();
     // await Blog.destroy({where:{id:id}});
 
