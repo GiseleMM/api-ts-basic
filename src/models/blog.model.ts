@@ -17,9 +17,10 @@ interface BlogAttributes {
   title: string;
   content: string;
   user_id: string;
+  image_url:string;
 }
 
-interface BlogCreationAttributes extends Optional<BlogAttributes, "id"> {}
+interface BlogCreationAttributes extends Optional<BlogAttributes, "id"|"image_url"> {}
 
 @Table({
   timestamps: true,
@@ -48,6 +49,13 @@ export class Blog extends Model<BlogAttributes, BlogCreationAttributes> {
     // unique: true,
   })
   declare content: string;
+
+  @Column({
+    type: DataType.STRING,
+    allowNull: true,
+    // unique: true,
+  })
+  declare image_url: string;
 
   @ForeignKey(() => User)
   @Column({
