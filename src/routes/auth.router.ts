@@ -36,7 +36,7 @@ const router=Router();
  *       500:
  *         description: Internal server error
  */
-router.post("/register", register);
+router.post("/auth/register", register);
 
 
 /**
@@ -72,7 +72,7 @@ router.post("/register", register);
  *       500:
  *         description: Internal server error
  */
-router.post("/login", login);
+router.post("/auth/login", login);
 
 
 export default router;

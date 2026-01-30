@@ -13,6 +13,7 @@ export async function register(
   next: NextFunction,
 ) {
   try {
+    console.log("register controller")
     const { name, email, password } = req.body;
     if (!name || !email || !password) {
       // to do erro handler global and sub error
@@ -27,6 +28,7 @@ export async function register(
 
     // const passwordHash = await bcrypt.hash(password, 10);
     const passwordHash= await generateHash(password);
+    console.log("password hashed",passwordHash);
 
     const user = await User.create({ email, password: passwordHash, name });
     console.log("user create in db ", user);
@@ -47,12 +49,14 @@ export async function register(
       data: dto,
       token: token,
     });
+
   } catch (error) {
     next(error);
   }
 }
 export async function login(req: Request, res: Response, next: NextFunction) {
   try {
+    console.log("login controlller");
     const { email, password } = req.body;
     if (!email || !password) {
       // to do erro handler global and sub error

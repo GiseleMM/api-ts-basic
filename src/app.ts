@@ -1,6 +1,6 @@
 // create http server
 import express from "express";
-
+import cors from "cors";
 //logger
 import { logger } from "./utils/logger-custom.js";
 
@@ -17,6 +17,8 @@ import blogRoutes from "./routes/blog.router.js";
 
 const app = express();
 
+// middleware cors
+app.use(cors());
 //middleware logger
 app.use(logger);
 //middleware para analizar datos formato json
