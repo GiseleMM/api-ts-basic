@@ -16,6 +16,9 @@ module.exports = {
       content: {
         type: Sequelize.TEXT,
       },
+      image_url: {
+        type: Sequelize.STRING,
+      },
       user_id: {
         type: Sequelize.UUID,
         references: {
